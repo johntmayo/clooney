@@ -13,7 +13,11 @@
     </header>
 
     <div class="controls">
-        <div class="filter-section">
+        <button id="toggle-filters" class="toggle-filters-btn" aria-expanded="false">
+            <span class="toggle-text">Show Filters</span>
+            <span class="toggle-icon">▼</span>
+        </button>
+        <div class="filter-section" id="filter-section">
             <div class="filter-group">
                 <label for="genre-filter">Genre:</label>
                 <select id="genre-filter" class="filter-select">

@@ -644,8 +644,31 @@ function renderMovies() {
     }).join('');
 }
 
+// Toggle filters visibility on mobile
+function toggleFilters() {
+    const filterSection = document.getElementById('filter-section');
+    const toggleBtn = document.getElementById('toggle-filters');
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    
+    if (isExpanded) {
+        filterSection.classList.remove('expanded');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.querySelector('.toggle-text').textContent = 'Show Filters';
+    } else {
+        filterSection.classList.add('expanded');
+        toggleBtn.setAttribute('aria-expanded', 'true');
+        toggleBtn.querySelector('.toggle-text').textContent = 'Hide Filters';
+    }
+}
+
 // Event listeners
 function setupEventListeners() {
+    // Toggle filters button
+    const toggleBtn = document.getElementById('toggle-filters');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', toggleFilters);
+    }
+    
     document.getElementById('genre-filter').addEventListener('change', renderMovies);
     document.getElementById('runtime-filter').addEventListener('change', renderMovies);
     document.getElementById('rt-filter').addEventListener('change', renderMovies);
