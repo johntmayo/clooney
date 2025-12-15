@@ -49,6 +49,15 @@
                     <option value="">All Decades</option>
                 </select>
             </div>
+
+            <div class="filter-group">
+                <label for="seen-filter">Status:</label>
+                <select id="seen-filter" class="filter-select">
+                    <option value="">All Movies</option>
+                    <option value="seen">Seen</option>
+                    <option value="unseen">Not Seen</option>
+                </select>
+            </div>
         </div>
 
         <div class="sort-section">
@@ -69,6 +78,7 @@
 
     <div class="stats">
         <span id="movie-count">0 movies</span>
+        <span id="seen-count" class="seen-stats"></span>
     </div>
 
     <main id="movies-container" class="movies-grid">

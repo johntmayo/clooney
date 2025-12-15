@@ -1,3 +1,55 @@
+// Storage key for seen movies
+const STORAGE_KEY = 'clooney-movies-seen';
+
+// Get seen movies from localStorage
+function getSeenMovies() {
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        return stored ? JSON.parse(stored) : [];
+    } catch (e) {
+        return [];
+    }
+}
+
+// Save seen movies to localStorage
+function saveSeenMovies(seenList) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seenList));
+    } catch (e) {
+        console.error('Failed to save seen movies:', e);
+    }
+}
+
+// Toggle seen status for a movie
+function toggleSeenStatus(movieTitle) {
+    const seen = getSeenMovies();
+    const index = seen.indexOf(movieTitle);
+    if (index > -1) {
+        seen.splice(index, 1);
+    } else {
+        seen.push(movieTitle);
+    }
+    saveSeenMovies(seen);
+    updateSeenStats();
+    renderMovies();
+}
+
+// Check if a movie is seen
+function isMovieSeen(movieTitle) {
+    return getSeenMovies().includes(movieTitle);
+}
+
+// Update seen statistics
+function updateSeenStats() {
+    const seen = getSeenMovies();
+    const seenCount = seen.length;
+    const totalCount = movies.length;
+    const seenStatsEl = document.getElementById('seen-count');
+    if (seenStatsEl) {
+        seenStatsEl.textContent = `${seenCount} of ${totalCount} seen`;
+    }
+}
+
 // Movie data with genres and additional metadata
 const movies = [
     {
@@ -429,8 +481,16 @@ function filterMovies() {
     const runtimeFilter = document.getElementById('runtime-filter').value;
     const rtFilter = document.getElementById('rt-filter').value;
     const yearFilter = document.getElementById('year-filter').value;
+    const seenFilter = document.getElementById('seen-filter').value;
     
     return movies.filter(movie => {
+        // Seen filter
+        if (seenFilter) {
+            const isSeen = isMovieSeen(movie.title);
+            if (seenFilter === 'seen' && !isSeen) return false;
+            if (seenFilter === 'unseen' && isSeen) return false;
+        }
+        
         // Genre filter
         if (genreFilter && !movie.genres.includes(genreFilter)) {
             return false;
@@ -534,14 +594,32 @@ function renderMovies() {
     container.innerHTML = sorted.map(movie => {
         const rtClass = getRTClass(movie.rtScore);
         const rtDisplay = formatRTScore(movie.rtScore);
+        const isSeen = isMovieSeen(movie.title);
+        const seenClass = isSeen ? 'seen' : '';
+        
+        const safeId = movie.title.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase();
         
         return `
-            <div class="movie-card">
+            <div class="movie-card ${seenClass}" data-title="${movie.title.replace(/"/g, '&quot;')}">
                 <div class="movie-header">
-                    <div class="movie-title">${movie.title}</div>
-                    <div class="movie-year">${movie.year}</div>
+                    <div class="movie-header-content">
+                        <div class="movie-title">${movie.title}</div>
+                        <div class="movie-year">${movie.year}</div>
+                    </div>
                 </div>
                 <div class="movie-body">
+                    <label class="seen-checkbox-container" for="seen-${safeId}">
+                        <div class="seen-checkbox-wrapper">
+                            <input 
+                                type="checkbox" 
+                                id="seen-${safeId}" 
+                                class="seen-checkbox" 
+                                data-movie-title="${movie.title.replace(/"/g, '&quot;')}"
+                                ${isSeen ? 'checked' : ''}
+                            >
+                        </div>
+                        <span class="seen-checkbox-label">I've seen this movie</span>
+                    </label>
                     <div class="movie-meta">
                         <div class="meta-item">
                             <strong>Runtime:</strong> ${movie.runtime} min
@@ -572,6 +650,7 @@ function setupEventListeners() {
     document.getElementById('runtime-filter').addEventListener('change', renderMovies);
     document.getElementById('rt-filter').addEventListener('change', renderMovies);
     document.getElementById('year-filter').addEventListener('change', renderMovies);
+    document.getElementById('seen-filter').addEventListener('change', renderMovies);
     document.getElementById('sort-select').addEventListener('change', renderMovies);
     
     document.getElementById('reset-filters').addEventListener('click', () => {
@@ -579,8 +658,20 @@ function setupEventListeners() {
         document.getElementById('runtime-filter').value = '';
         document.getElementById('rt-filter').value = '';
         document.getElementById('year-filter').value = '';
+        document.getElementById('seen-filter').value = '';
         document.getElementById('sort-select').value = 'year-desc';
         renderMovies();
+    });
+}
+
+// Setup event delegation for checkboxes
+function setupCheckboxListeners() {
+    const container = document.getElementById('movies-container');
+    container.addEventListener('change', (e) => {
+        if (e.target.classList.contains('seen-checkbox')) {
+            const movieTitle = e.target.getAttribute('data-movie-title');
+            toggleSeenStatus(movieTitle);
+        }
     });
 }
 
@@ -588,6 +679,8 @@ function setupEventListeners() {
 function init() {
     initializeFilters();
     setupEventListeners();
+    setupCheckboxListeners();
+    updateSeenStats();
     renderMovies();
 }
 
