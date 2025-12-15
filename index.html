@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>George Clooney Movies</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>George Clooney Movies</h1>
+        <p class="subtitle">A complete filmography with filters and sorting</p>
+    </header>
+
+    <div class="controls">
+        <div class="filter-section">
+            <div class="filter-group">
+                <label for="genre-filter">Genre:</label>
+                <select id="genre-filter" class="filter-select">
+                    <option value="">All Genres</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="runtime-filter">Runtime:</label>
+                <select id="runtime-filter" class="filter-select">
+                    <option value="">All Runtimes</option>
+                    <option value="0-90">Under 90 min</option>
+                    <option value="90-110">90-110 min</option>
+                    <option value="110-125">110-125 min</option>
+                    <option value="125+">125+ min</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="rt-filter">Rotten Tomatoes:</label>
+                <select id="rt-filter" class="filter-select">
+                    <option value="">All Ratings</option>
+                    <option value="80+">80%+ (Fresh)</option>
+                    <option value="60-80">60-79%</option>
+                    <option value="0-60">Under 60%</option>
+                    <option value="N/A">No Rating</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="year-filter">Decade:</label>
+                <select id="year-filter" class="filter-select">
+                    <option value="">All Decades</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="sort-section">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select" class="sort-select">
+                <option value="year-desc">Year (Newest)</option>
+                <option value="year-asc">Year (Oldest)</option>
+                <option value="runtime-desc">Runtime (Longest)</option>
+                <option value="runtime-asc">Runtime (Shortest)</option>
+                <option value="rt-desc">Rating (Highest)</option>
+                <option value="rt-asc">Rating (Lowest)</option>
+                <option value="title-asc">Title (A-Z)</option>
+            </select>
+        </div>
+
+        <button id="reset-filters" class="reset-btn">Reset Filters</button>
+    </div>
+
+    <div class="stats">
+        <span id="movie-count">0 movies</span>
+    </div>
+
+    <main id="movies-container" class="movies-grid">
+        <!-- Movies will be dynamically inserted here -->
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
